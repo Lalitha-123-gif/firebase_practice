@@ -24,6 +24,11 @@ A Flutter application integrated with **Firebase Authentication** and **Cloud Fi
 - Firestore Transactions
 - Batch Delete Operations
 
+### Push Notifications (FCM)
+- Notification permission and device token (web, VAPID key)
+- Foreground messages
+- Background notifications through a service worker
+
 ## 🛠️ Technologies Used
 
 - Flutter
