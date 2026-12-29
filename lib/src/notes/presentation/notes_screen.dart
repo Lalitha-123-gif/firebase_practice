@@ -1,3 +1,4 @@
+import 'package:firebase_practice/core/firebase_messages.dart';
 import 'package:firebase_practice/src/login_screens/provider/auth_provider.dart';
 import 'package:firebase_practice/src/notes/model/notes_model.dart';
 import 'package:firebase_practice/src/notes/presentation/note_page_controller.dart';
@@ -20,6 +21,7 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
   @override
   void initState() {
     super.initState();
+     MessagingService().init();
     _scroll.addListener(() {
       if (_scroll.position.pixels >= _scroll.position.maxScrollExtent - 200) {
         ref.read(notesPageProvider.notifier).loadMore();
