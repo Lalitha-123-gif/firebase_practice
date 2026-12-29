@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_practice/core/firebase_messages.dart';
 import 'package:firebase_practice/core/remote_config_service.dart';
 import 'package:firebase_practice/src/login_screens/provider/auth_provider.dart';
@@ -96,9 +97,14 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
 
     if (note == null) {
       await repo.addNote(title: title, content: content);
+      await FirebaseAnalytics.instance.logEvent(
+    name: 'note_created',
+    parameters: {'title_length': title.length},
+  );
     } else {
       await repo.updateNote(id: note.id, title: title, content: content);
     }
+   
     await _refresh();
   }
 
