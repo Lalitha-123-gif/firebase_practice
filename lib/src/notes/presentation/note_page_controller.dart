@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_practice/core/remote_config_service.dart';
 import 'package:firebase_practice/src/notes/model/notes_model.dart';
 import 'package:firebase_practice/src/notes/provider/notes_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,12 +45,13 @@ class NotesPageController extends Notifier<NotesPageState> {
     return const NotesPageState(loading: true);
   }
 
-  Future<void> loadFirst() async {
+   Future<void> loadFirst() async {
     final repo = ref.read(notesRepositoryProvider);
     if (repo == null) return;
+    final size = ref.read(remoteConfigProvider).pageSize;
     state = const NotesPageState(loading: true);
     try {
-      final page = await repo.fetchPage();
+      final page = await repo.fetchPage(limt: size);
       state = NotesPageState(
         notes: page.notes,
         lastDoc: page.lastDoc,
@@ -63,9 +65,10 @@ class NotesPageController extends Notifier<NotesPageState> {
   Future<void> loadMore() async {
     final repo = ref.read(notesRepositoryProvider);
     if (repo == null || state.loading || !state.hasMore) return;
+    final size = ref.read(remoteConfigProvider).pageSize;
     state = state.copyWith(loading: true);
     try {
-      final page = await repo.fetchPage(startAfter: state.lastDoc);
+      final page = await repo.fetchPage(startAfter: state.lastDoc, limt: size);
       state = state.copyWith(
         notes: [...state.notes, ...page.notes],
         lastDoc: page.lastDoc,

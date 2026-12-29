@@ -1,4 +1,5 @@
 import 'package:firebase_practice/core/firebase_messages.dart';
+import 'package:firebase_practice/core/remote_config_service.dart';
 import 'package:firebase_practice/src/login_screens/provider/auth_provider.dart';
 import 'package:firebase_practice/src/notes/model/notes_model.dart';
 import 'package:firebase_practice/src/notes/presentation/note_page_controller.dart';
@@ -130,6 +131,7 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
     final searching = _results != null;
     final list = _results ?? page.notes;
     final repo = ref.watch(notesRepositoryProvider);
+    final banner = ref.watch(remoteConfigProvider).banner;
 
     return Scaffold(
       appBar: AppBar(
@@ -156,6 +158,13 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
       ),
       body: Column(
         children: [
+          if (banner.isNotEmpty)
+  Container(
+    width: double.infinity,
+    color: Colors.amber.shade100,
+    padding: const EdgeInsets.all(10),
+    child: Text(banner),
+  ),
           Padding(
             padding: const EdgeInsets.all(12),
             child: TextField(
